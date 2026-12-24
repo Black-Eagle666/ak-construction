@@ -16,7 +16,6 @@
 <meta property="og:image" content="https://black-eagle666.github.io/ak-construction/nahled.jpg">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="preload" href="NationalPark-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"GeneralContractor","name":"AK Construction","slogan":"Vaše představa. Naše práce. Kvalita, která vydrží.","telephone":"+420777052365","email":"akconstructionat@gmail.com"}
 </script>
@@ -24,9 +23,8 @@
 <link rel="preload" href="dum-hotovy.webp" as="image">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-@font-face{font-family:"National Park";src:url(NationalPark-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"National Park";src:url(NationalPark-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 :root{
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   /* Кольори з логотипа: чорне тло, золото, срібло, графіт */
   --black:#000; --graphite:#1A1A1A; --line:#3B3B3B; --silver:#D9D9D9; --silver-dim:#ABABAB;
   --gold:#E3AE48; --gold-light:#FDD564; --error:#9C1B12;
@@ -34,7 +32,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--black);color:#F1F1F1;font:400 1.125rem/1.6 "National Park",system-ui,sans-serif}
+body{margin:0;background:var(--black);color:#F1F1F1;font:400 1.125rem/1.6 var(--font)}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit}
@@ -46,7 +44,7 @@ h2{font-size:clamp(2.1rem,4.4vw,3.6rem)}
 .skip:focus{left:16px;top:16px;z-index:20;background:#fff;color:#000;padding:10px 16px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:2px solid var(--gold);border-radius:2px;background:var(--gold);color:#000;font:700 1.125rem/1.2 "National Park",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:2px solid var(--gold);border-radius:2px;background:var(--gold);color:#000;font:700 1.125rem/1.2 var(--font);text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--gold-light);border-color:var(--gold-light)}
 .btn-line{background:none;border-color:var(--silver);color:#fff}
 .btn-line:hover{background:var(--silver);border-color:var(--silver);color:#000}
@@ -62,25 +60,26 @@ h2{font-size:clamp(2.1rem,4.4vw,3.6rem)}
 .top .tel{color:var(--gold);font-weight:700;white-space:nowrap}
 .hero-grid{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,16fr);gap:12px;align-items:end}
 .hero-copy{align-self:center;padding-block:32px 130px;position:relative;z-index:2}
-h1{font-size:clamp(2.7rem,4.7vw,4.35rem)}
+h1{font-size:clamp(2.45rem,4.3vw,4rem)}
 h1 span{display:block;white-space:nowrap}
-.lead{margin-top:26px;max-width:25ch;font-size:1.25rem;line-height:1.5}
+.lead{margin-top:26px;max-width:25ch;text-wrap:balance;font-size:1.25rem;line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
 .house{display:block;width:100%;height:auto;overflow:visible;margin-top:-90px}
 @media (min-width:1200px){.house{width:109%;margin-left:-9%}}
 .part{cursor:pointer}
-.part text{font:700 26px "National Park",sans-serif;fill:#F1F1F1}
+.part text{font:700 24px var(--font);fill:#F1F1F1}
 .lead-line{stroke:var(--silver);stroke-width:1.5;fill:none}
 .dot{fill:var(--gold-light);stroke:#000;stroke-width:2}
 .act{clip-path:var(--to)}
 .edge{fill:#000;fill-opacity:0;stroke:transparent;stroke-width:3;stroke-linejoin:round;transition:fill-opacity .25s}
 .part text,.lead-line,.dot{transition:opacity .25s}
-.part:hover .edge,.part:focus-visible .edge{stroke:var(--gold-light)}
-.part:hover text,.part:focus-visible text{fill:var(--gold-light);text-decoration:underline;text-underline-offset:6px}
+.part:is(.on,:focus-visible) .edge{stroke:var(--gold-light)}
+.part:is(.on,:focus-visible) text{fill:var(--gold-light);text-decoration:underline;text-underline-offset:6px}
 .part:focus-visible{outline:none}
-.house:has(.part:hover) .part:not(:hover) .edge{fill-opacity:.6}
-.house:has(.part:hover) .part:not(:hover) :is(text,.lead-line,.dot){opacity:.45}
+.house:has(.on) .part:not(.on) .edge{fill-opacity:.6}
+.house:has(.on) .part:not(.on) :is(text,.lead-line,.dot){opacity:.45}
+.tour{display:none}
 
 /* Два фото одного будинку: гола конструкція (dum-hruby) і готовий (dum-hotovy).
    Поверхи стають на місце, далі кожна послуга доробляє свою частину й вмикає світло.
@@ -149,7 +148,7 @@ h1 span{display:block;white-space:nowrap}
 .compare:has(input:focus-visible){outline:3px solid #000;outline-offset:4px}
 .compare .tag{position:absolute;bottom:16px;padding:6px 14px;background:#000;color:#fff;font-weight:700;border-radius:2px;pointer-events:none}
 .tag.l{left:16px}.tag.r{right:16px}
-.promise .note{margin-top:14px;font:400 1rem/1.5 "National Park",sans-serif;letter-spacing:0;max-width:none}
+.promise .note{margin-top:14px;font:400 1rem/1.5 var(--font);letter-spacing:0;max-width:none}
 .promise p{font-weight:700;font-size:clamp(1.8rem,4.2vw,3.4rem);line-height:1.12;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
 
 /* Контакт: срібло з логотипа */
@@ -165,7 +164,7 @@ h1 span{display:block;white-space:nowrap}
 .contact .btn:hover{background:var(--graphite);color:#fff}
 form{display:grid;gap:20px}
 label{display:grid;gap:7px;font-weight:700}
-input,select,textarea{width:100%;min-height:54px;padding:13px 15px;border:2px solid #6B6B6B;border-radius:2px;background:#fff;color:#000;font:400 1.0625rem/1.4 "National Park",sans-serif}
+input,select,textarea{width:100%;min-height:54px;padding:13px 15px;border:2px solid #6B6B6B;border-radius:2px;background:#fff;color:#000;font:400 1.0625rem/1.4 var(--font)}
 textarea{min-height:140px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:#000}
 [aria-invalid=true]{border-color:var(--error)}
@@ -173,11 +172,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-of
 .err:empty{display:none}
 .form-note{color:#404040;font-size:1rem}
 .done{border-left:6px solid #000;padding:4px 0 4px 18px}
-.done button{margin-top:10px;padding:8px 0;border:0;background:none;color:#000;font:700 1rem "National Park",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.done button{margin-top:10px;padding:8px 0;border:0;background:none;color:#000;font:700 1rem var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
 footer{background:var(--black);color:var(--silver);padding-block:clamp(40px,5vw,64px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;justify-content:space-between}
 footer img{display:block;width:210px;height:auto}
+.legal{display:grid;gap:4px}
+.legal a{padding-block:6px;text-underline-offset:4px}
+.legal a:hover{color:var(--gold)}
 .todo{background:var(--gold-light);color:#000;padding:0 6px}
 .callbar{display:none}
 
@@ -188,6 +190,13 @@ footer img{display:block;width:210px;height:auto}
   .house{width:152%;margin:8px 0 0 -26.5%}
   .actions .btn-line{display:none}
   .part :is(text,.lead-line,.dot){display:none}
+  .tour{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;margin:20px 0 0;order:-1}
+  .stage{display:flex;flex-direction:column}
+  .tour a{padding-block:10px;font-weight:700;font-size:1.2rem;color:var(--gold-light);text-underline-offset:5px}
+  .tour button{flex:none;width:48px;height:48px;border:2px solid var(--line);border-radius:2px;background:none;color:var(--silver);cursor:pointer}
+  .tour svg{display:block;margin:auto}
+  .tour .play,.tour [aria-pressed=true] .pause{display:none}
+  .tour [aria-pressed=true] .play{display:block}
   .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:10;background:var(--graphite);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
   .callbar a{display:grid;place-items:center;min-height:56px;font-weight:700;text-decoration:none}
   .callbar a:first-child{background:var(--gold);color:#000}
@@ -233,6 +242,7 @@ footer img{display:block;width:210px;height:auto}
         </div>
       </div>
 
+      <div class="stage">
       <svg class="house" viewBox="58 -4 1184 700" role="group" aria-label="Řez domem. Každá část vede na příslušnou službu.">
         <defs>
           <linearGradient id="m-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E8E8E"/><stop offset=".45" stop-color="#E6E6E6"/><stop offset="1" stop-color="#8A8A8A"/></linearGradient>
@@ -311,6 +321,14 @@ footer img{display:block;width:210px;height:auto}
           <text x="268" y="159" text-anchor="end">Sádrokarton</text>
         </a>
       </svg>
+      <!-- Лише телефон і планшет: назва частини, яку зараз показує будинок -->
+      <div class="tour">
+        <a href="#sluzby" id="tour-name">Klepněte na část domu</a>
+        <button type="button" id="tour-toggle" aria-pressed="false" aria-label="Pozastavit animaci" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="play" d="M5 2l12 8-12 8z"/></svg>
+        </button>
+      </div>
+      </div>
     </div>
   </div>
 </header>
@@ -568,7 +586,7 @@ footer img{display:block;width:210px;height:auto}
           <textarea name="zprava" required maxlength="1500" aria-describedby="e-zprava" placeholder="Například rozsah prací, místo stavby a termín"></textarea>
           <span class="err" id="e-zprava"></span></label>
         <button class="btn" type="submit">Připravit e-mail</button>
-        <p class="form-note">Otevře se váš e-mail s&nbsp;vyplněnou zprávou, kterou jen odešlete.</p>
+        <p class="form-note">Otevře se váš e-mail s&nbsp;vyplněnou zprávou, kterou jen odešlete. Jak s&nbsp;údaji nakládáme, popisuje <a href="ochrana-osobnich-udaju.html">ochrana osobních údajů</a>.</p>
         <div class="done" id="done" role="status" hidden>
           <p>Zpráva je připravená ve vašem e-mailu. Pokud se neotevřel, zkopírujte text a&nbsp;pošlete ho na akconstructionat@gmail.com.</p>
           <button type="button" id="copy">Zkopírovat text</button>
@@ -581,6 +599,11 @@ footer img{display:block;width:210px;height:auto}
 <footer>
   <div class="wrap">
     <img src="logo-cele.webp" alt="AK Construction" width="848" height="688" loading="lazy">
+    <nav class="legal" aria-label="Právní informace">
+      <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
+      <a href="podminky-uziti.html">Podmínky užití</a>
+      <a href="cookies.html">Cookies</a>
+    </nav>
     <span>Fotografie na webu jsou ilustrační.</span>
     <!-- Обовʼязкові реквізити за чеським законом: імʼя/назва, IČO, sídlo, запис у реєстрі -->
     <span class="todo">DOPLNIT: jméno nebo firma, IČO, sídlo</span>
@@ -619,16 +642,20 @@ footer img{display:block;width:210px;height:auto}
 
   const motionOk = matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
-  // Анімація будинку стартує, коли обидва фото завантажені (або після запасного часу)
+  // Будівництво стартує, коли фото завантажені і будинок видно на екрані
   const HOUSE_WAIT_MS = 5000;
+  const BUILD_MS = 6400;
+  const TOUR_STEP_MS = 3200;
+  const HOUSE_VISIBLE_SHARE = 0.35;
   const house = document.querySelector('.house');
+  const parts = [...house.querySelectorAll('.part')];
   const loadPhoto = (src) => Object.assign(new Image(), { src }).decode();
-  Promise.race([
+  const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const photosReady = Promise.race([
     Promise.allSettled(['dum-hruby.webp', 'dum-hotovy.webp'].map(loadPhoto)),
-    new Promise((resolve) => setTimeout(resolve, HOUSE_WAIT_MS)),
-  ]).then(() => house.classList.add('go'));
+    pause(HOUSE_WAIT_MS),
+  ]);
 
-  // Наведення або фокус ще раз програє роботу цієї частини будинку
   const replayWork = (part) => part.querySelectorAll('.act').forEach((piece) => {
     if (piece.getAnimations().length) return; // ще триває попередній показ
     piece.style.animation = 'none';
@@ -636,10 +663,55 @@ footer img{display:block;width:210px;height:auto}
     piece.style.animation = '';
     piece.style.animationDelay = '0s';
   });
-  document.querySelectorAll('.part').forEach((part) => {
-    part.addEventListener('pointerenter', () => replayWork(part));
+  const highlight = (active) => parts.forEach((part) => part.classList.toggle('on', part === active));
+
+  parts.forEach((part) => {
+    part.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      highlight(part);
+      replayWork(part);
+    });
+    part.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') highlight(null); });
     part.addEventListener('focus', () => replayWork(part));
   });
+
+  // Телефон і планшет: будинок сам по черзі показує всі роботи, поки його видно
+  const smallScreen = matchMedia('(max-width: 900px)');
+  const tourName = document.getElementById('tour-name');
+  const tourToggle = document.getElementById('tour-toggle');
+  let houseVisible = false;
+  let tourPaused = false;
+  let tourIndex = parts.findIndex((part) => part.getAttribute('href') === '#zaklady');
+  const tourStep = () => {
+    if (!smallScreen.matches || !houseVisible || tourPaused) return;
+    const part = parts[tourIndex % parts.length];
+    tourIndex += 1;
+    highlight(part);
+    replayWork(part);
+    tourName.textContent = part.querySelector('text').textContent;
+    tourName.href = part.getAttribute('href');
+  };
+  const startTour = async () => {
+    await pause(BUILD_MS);
+    tourToggle.hidden = false;
+    tourStep();
+    setInterval(tourStep, TOUR_STEP_MS);
+  };
+  smallScreen.addEventListener('change', () => highlight(null));
+  tourToggle.addEventListener('click', () => {
+    tourPaused = !tourPaused;
+    tourToggle.setAttribute('aria-pressed', String(tourPaused));
+    tourStep();
+  });
+
+  new IntersectionObserver(async ([entry]) => {
+    houseVisible = entry.isIntersecting;
+    if (!houseVisible || house.classList.contains('go')) return;
+    await photosReady;
+    if (house.classList.contains('go')) return;
+    house.classList.add('go');
+    if (motionOk) startTour();
+  }, { threshold: HOUSE_VISIBLE_SHARE }).observe(house);
 
   // Повзунок «до / після»: один раз показує рух, коли зʼявляється на екрані
   const SWEEP_MS = 1800;
