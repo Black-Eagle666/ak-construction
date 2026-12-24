@@ -174,12 +174,26 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-of
 .done{border-left:6px solid #000;padding:4px 0 4px 18px}
 .done button{margin-top:10px;padding:8px 0;border:0;background:none;color:#000;font:700 1rem var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
-footer{background:var(--black);color:var(--silver);padding-block:clamp(40px,5vw,64px)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;justify-content:space-between}
-footer img{display:block;width:210px;height:auto}
-.legal{display:grid;gap:4px}
-.legal a{padding-block:6px;text-underline-offset:4px}
-.legal a:hover{color:var(--gold)}
+/* Спільний низ для головної і сторінок з правилами (файл footer.css у -build) */
+footer{background:#000;color:#ABABAB;padding-block:clamp(48px,6vw,88px) 32px}
+footer a{color:#F1F1F1;text-decoration:none}
+footer a:hover{color:#FDD564;text-decoration:underline;text-underline-offset:5px}
+.foot-main{display:grid;grid-template-columns:1.5fr .8fr 1fr 1.15fr;gap:40px clamp(28px,4vw,64px);align-items:start}
+.foot-brand img{display:block;width:190px;height:auto}
+.foot-brand p{margin:18px 0 0;max-width:30ch;text-wrap:balance}
+.foot-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot-list li{margin:0}
+.foot-list a{display:inline-block;padding-block:7px}
+.foot-list .todo{display:inline-block;margin-top:7px}
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-top:clamp(36px,4vw,56px);padding-top:22px;border-top:1px solid #3B3B3B;font-size:1rem}
+.foot-end nav{display:flex;flex-wrap:wrap;gap:0 28px;margin-left:auto}
+.foot-end a{color:#ABABAB;padding-block:8px}
+.foot-end [aria-current]{color:#FDD564}
+@media (max-width:900px){
+  .foot-main{grid-template-columns:1fr 1fr}
+  .foot-brand,.foot-contact{grid-column:1/-1}
+  .foot-end nav{margin-left:0}
+}
 .todo{background:var(--gold-light);color:#000;padding:0 6px}
 .callbar{display:none}
 
@@ -589,15 +603,45 @@ footer img{display:block;width:210px;height:auto}
 
 <footer>
   <div class="wrap">
-    <img src="logo-cele.webp" alt="AK Construction" width="848" height="688" loading="lazy">
-    <nav class="legal" aria-label="Právní informace">
-      <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
-      <a href="podminky-uziti.html">Podmínky užití</a>
-      <a href="cookies.html">Cookies</a>
-    </nav>
-    <span>Fotografie na webu jsou ilustrační.</span>
-    <!-- Обовʼязкові реквізити за чеським законом: імʼя/назва, IČO, sídlo, запис у реєстрі -->
-    <span class="todo">DOPLNIT: jméno nebo firma, IČO, sídlo</span>
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a href="#"><img src="logo-cele.webp" alt="AK Construction, nahoru na úvod" width="848" height="688" loading="lazy"></a>
+        <p>Stavby, rekonstrukce, fasády a dokončovací práce.</p>
+      </div>
+      <nav aria-label="Části webu">
+        <ul class="foot-list">
+          <li><a href="#">Úvod</a></li>
+          <li><a href="#proc">Proč my</a></li>
+          <li><a href="#sluzby">Služby</a></li>
+          <li><a href="#compare">Před a po</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Hlavní služby">
+        <ul class="foot-list">
+          <li><a href="#hrube-stavby">Hrubé stavby</a></li>
+          <li><a href="#rekonstrukce">Rekonstrukce</a></li>
+          <li><a href="#fasady">Fasády a zateplení</a></li>
+          <li><a href="#sadrokarton">Sádrokarton</a></li>
+          <li><a href="#dlazby-obklady">Dlažby a obklady</a></li>
+        </ul>
+      </nav>
+      <ul class="foot-list foot-contact">
+        <li><a href="tel:+420777052365">+420 777 052 365</a></li>
+        <li><a href="mailto:akconstructionat@gmail.com">akconstructionat@gmail.com</a></li>
+        <!-- Обовʼязкові реквізити за чеським законом: імʼя/назва, IČO, sídlo, запис у реєстрі -->
+        <li><span class="todo">DOPLNIT: jméno nebo firma, IČO, sídlo</span></li>
+      </ul>
+    </div>
+    <div class="foot-end">
+      <span>© 2026 AK Construction</span>
+      <span>Fotografie na webu jsou ilustrační.</span>
+      <nav aria-label="Právní informace">
+        <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="podminky-uziti.html">Podmínky užití</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
